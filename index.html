@@ -90,6 +90,15 @@ h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .chip{font-family:"JetBrains Mono",monospace;font-size:.74rem;padding:4px 9px;border-radius:6px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
 .plinks{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:.93rem}
+.plinks .muted{color:var(--muted);font-weight:500}
+.project .media.arch{background:var(--surface-2);padding:18px}
+.arch svg{width:100%;height:auto;max-height:440px;display:block}
+.arch .box rect{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.arch .box.acc rect{stroke:var(--accent)} .arch .box.br rect{stroke:var(--bronze)} .arch .box.sv rect{stroke:var(--silver)} .arch .box.gd rect{stroke:var(--gold)}
+.arch text{fill:var(--text);font-family:Inter,sans-serif;font-size:14px;font-weight:700;text-anchor:middle}
+.arch text.s{fill:var(--muted);font-size:10.5px;font-weight:500}
+.arch .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+.arch .arr{fill:var(--muted)}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -164,8 +173,8 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.85rem;text-align:center
 <div class="wrap">
   <div class="stats">
     <div class="stat"><div class="n">9,855</div><div class="l">public project records piped end to end</div></div>
-    <div class="stat"><div class="n">3</div><div class="l">portfolio pipelines, from raw file to output</div></div>
-    <div class="stat"><div class="n">4</div><div class="l">Gold-layer star-schema tables in SQL Server</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">portfolio projects, from raw source to output</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">legacy Access system migrated to web + cloud</div></div>
     <div class="stat"><div class="n">1</div><div class="l">live dashboard deployed by GitHub Actions</div></div>
   </div>
 </div>
@@ -174,6 +183,46 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.85rem;text-align:center
   <div class="wrap">
     <h2>Featured projects</h2>
     <p class="sub">Each one goes from a raw source to something a stakeholder can use, with every cleaning decision documented.</p>
+
+    <article class="project">
+      <div class="media arch">
+        <svg viewBox="0 0 420 400" role="img" aria-label="Architecture: MS Access migrated to a Node.js web app on PostgreSQL, then a Bronze, Silver, Gold pipeline loading BigQuery and Looker Studio">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arr"/></marker></defs>
+          <g class="box"><rect x="20" y="18" width="170" height="54" rx="10"/><text x="105" y="41">MS Access</text><text x="105" y="59" class="s">legacy desktop DB</text></g>
+          <g class="box acc"><rect x="230" y="18" width="170" height="54" rx="10"/><text x="315" y="41">Web app</text><text x="315" y="59" class="s">Node.js · 3 roles</text></g>
+          <line x1="190" y1="45" x2="226" y2="45" class="ln" marker-end="url(#ah)"/>
+          <text x="208" y="11" class="s">migrate</text>
+          <g class="box"><rect x="230" y="100" width="170" height="50" rx="10"/><text x="315" y="122">PostgreSQL</text><text x="315" y="139" class="s">operational DB</text></g>
+          <line x1="315" y1="72" x2="315" y2="96" class="ln" marker-end="url(#ah)"/>
+          <line x1="315" y1="150" x2="315" y2="166" class="ln"/><line x1="315" y1="166" x2="105" y2="166" class="ln"/><line x1="105" y1="166" x2="105" y2="180" class="ln" marker-end="url(#ah)"/>
+          <text x="210" y="160" class="s">incremental extract (watermarks)</text>
+          <g class="box br"><rect x="20" y="184" width="170" height="46" rx="10"/><text x="105" y="204">Bronze</text><text x="105" y="220" class="s">raw, append-only</text></g>
+          <g class="box sv"><rect x="20" y="250" width="170" height="46" rx="10"/><text x="105" y="270">Silver</text><text x="105" y="286" class="s">clean · dedupe · DQ flags</text></g>
+          <g class="box gd"><rect x="20" y="316" width="170" height="46" rx="10"/><text x="105" y="336">Gold</text><text x="105" y="352" class="s">star schema, no PII</text></g>
+          <line x1="105" y1="230" x2="105" y2="246" class="ln" marker-end="url(#ah)"/>
+          <line x1="105" y1="296" x2="105" y2="312" class="ln" marker-end="url(#ah)"/>
+          <g class="box"><rect x="230" y="250" width="170" height="46" rx="10"/><text x="315" y="270">BigQuery</text><text x="315" y="286" class="s">Parquet load</text></g>
+          <g class="box acc"><rect x="230" y="316" width="170" height="46" rx="10"/><text x="315" y="336">Looker Studio</text><text x="315" y="352" class="s">dashboards</text></g>
+          <line x1="190" y1="339" x2="210" y2="339" class="ln"/><line x1="210" y1="339" x2="210" y2="273" class="ln"/><line x1="210" y1="273" x2="226" y2="273" class="ln" marker-end="url(#ah)"/>
+          <line x1="315" y1="296" x2="315" y2="312" class="ln" marker-end="url(#ah)"/>
+          <text x="210" y="390" class="s">Docker + Caddy (HTTPS) deployment</text>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="kicker">Flagship · Real-world data platform</div>
+        <h3>BL Foundation: Access to Web App to Cloud Analytics</h3>
+        <p>A housing foundation ran its members, contracts and payments in an MS Access file. I rebuilt it as a secure web app, then built a medallion pipeline that turns its operational data into a cloud warehouse for dashboards.</p>
+        <ul>
+          <li><b>Migration:</b> Access tables exported read-only and imported, reconciled to the old monthly summary report figure by figure</li>
+          <li><b>Web app:</b> Admin, Staff and Member roles checked on the server, hashed passwords, lockout, CSRF and CSP protection, void-not-delete payments and a full audit log</li>
+          <li><b>Pipeline:</b> incremental Bronze extract with watermarks in one consistent snapshot, Silver standardisation and de-duplication with data-quality results stored by severity</li>
+          <li><b>Gold:</b> star schema (<code>dim_member</code>, <code>dim_contract</code>, <code>fact_payment</code>, <code>fact_monthly_collection</code>) with no names or contacts, exported as Parquet to BigQuery for Looker Studio</li>
+          <li><b>Privacy:</b> a synthetic data generator (up to 120k members) for demos and testing, so no real records are ever shared</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Looker Studio</span><span class="chip">Node.js</span><span class="chip">Docker</span><span class="chip">MS Access</span></div>
+        <div class="plinks"><span class="muted">Private client project · walkthrough available on request</span></div>
+      </div>
+    </article>
 
     <article class="project">
       <div class="media"><img loading="lazy" src="https://raw.githubusercontent.com/michaelbacus-lab/dep-data-engineering-open-track/main/output/figures/m5_chart9_review_shortlist.png" alt="Chart of the six-province audit review shortlist"></div>
@@ -242,9 +291,9 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.85rem;text-align:center
     <h2>Toolkit</h2>
     <p class="sub">The tools I've used to ship the projects above.</p>
     <div class="skills">
-      <div class="skill"><h4>Languages &amp; processing</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL / T-SQL</span><span class="chip">Pandas</span><span class="chip">Jupyter</span></div></div>
-      <div class="skill"><h4>Warehousing &amp; modeling</h4><div class="chips"><span class="chip">SQL Server</span><span class="chip">Medallion architecture</span><span class="chip">Star schema</span><span class="chip">Stored procedures</span></div></div>
-      <div class="skill"><h4>Quality, delivery &amp; ops</h4><div class="chips"><span class="chip">Validation rules</span><span class="chip">Cleaning logs</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span><span class="chip">Kaggle API</span></div></div>
+      <div class="skill"><h4>Languages &amp; processing</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL / T-SQL</span><span class="chip">JavaScript</span><span class="chip">Pandas</span><span class="chip">Jupyter</span></div></div>
+      <div class="skill"><h4>Warehousing &amp; modeling</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">BigQuery</span><span class="chip">SQL Server</span><span class="chip">Medallion architecture</span><span class="chip">Star schema</span><span class="chip">Stored procedures</span></div></div>
+      <div class="skill"><h4>Quality, delivery &amp; ops</h4><div class="chips"><span class="chip">Validation rules</span><span class="chip">Cleaning logs</span><span class="chip">Looker Studio</span><span class="chip">Docker</span><span class="chip">Node.js</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span><span class="chip">Kaggle API</span></div></div>
     </div>
   </div>
 </section>
