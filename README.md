@@ -14,7 +14,7 @@ I work on membership and public-sector data in the Philippines, and I'm a builde
 |---|---|
 | Languages | Python, SQL (T-SQL) |
 | Data processing | Pandas, Jupyter |
-| Warehousing & modeling | SQL Server, Medallion architecture (Bronze → Silver → Gold), dimensional modeling (facts and dimensions) |
+| Warehousing & modeling | PostgreSQL, BigQuery, SQL Server, Medallion architecture (Bronze → Silver → Gold), dimensional modeling (facts and dimensions) |
 | Data quality | Validation rules, cleaning logs, row-count reconciliation |
 | Ingestion | Kaggle API, CSV / Excel sources |
 | Delivery | GitHub Actions, GitHub Pages dashboards |
@@ -22,6 +22,14 @@ I work on membership and public-sector data in the Philippines, and I'm a builde
 ---
 
 ## 🚀 Featured projects
+
+### BL Foundation: Access → Web App → Cloud Analytics *(private client project)*
+Rebuilt a housing foundation's MS Access system as a secure web app (Admin / Staff / Member roles), then built a **Bronze → Silver → Gold** pipeline from its PostgreSQL database into **BigQuery** for Looker Studio dashboards.
+- Incremental extract with watermarks; Silver de-duplication and data-quality results stored by severity
+- Gold star schema with no personal data; a synthetic data generator for demos
+- Migration reconciled figure by figure to the old Access reports; deployed with Docker and Caddy (HTTPS)
+
+`Python` `PostgreSQL` `BigQuery` `Looker Studio` `Node.js` `Docker`
 
 ### [DPWH Flood Control Projects: Public Data Patterns (2022–2025)](https://github.com/michaelbacus-lab/dep-data-engineering-open-track)
 End-to-end pipeline on **9,855 public project records**: Kaggle API ingestion → cleaning and validation → analysis-ready table → KPIs → interactive dashboard deployed with GitHub Actions.
