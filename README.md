@@ -31,6 +31,11 @@ Rebuilt a housing foundation's MS Access system as a secure web app (Admin / Sta
 
 `Python` `PostgreSQL` `BigQuery` `Looker Studio` `Node.js` `Docker`
 
+### [BL Foundation Membership System (MS Access, updated)](https://github.com/michaelbacus-lab/bl-microsoft-access-management-system)
+The desktop system behind the BL Foundation projects: a monthly report dashboard with KPIs and a chart, sign-in with an admin panel and login history, HOA lot maps, and amortization tracking. Shown with blurred screenshots because it holds live data.
+
+`MS Access` `SQL queries` `Forms & reports`
+
 ### [DPWH Flood Control Projects: Public Data Patterns (2022–2025)](https://github.com/michaelbacus-lab/dep-data-engineering-open-track)
 End-to-end pipeline on **9,855 public project records**: Kaggle API ingestion → cleaning and validation → analysis-ready table → KPIs → interactive dashboard deployed with GitHub Actions.
 - Regional z-score and time-adjusted outlier flags for audit prioritisation
